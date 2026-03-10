@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Browser Compatibility Warning -->
+  <div id="compatibility-warning" class="warning-banner" style="display: none;">
+    <p id="compatibility-message"></p>
+  </div>
+
+  <!-- Storage Warning -->
+  <div id="storage-warning" class="warning-banner" style="display: none;">
+    <p>Local Storage is not available. Your data will not be saved.</p>
+  </div>
+
+  <!-- Welcome Popup -->
+  <div id="welcome-popup" class="welcome-popup hidden">
+    <div class="welcome-content">
+      <button id="welcome-close-btn" class="modal-close" style="position: absolute; top: 1rem; right: 1rem;">×</button>
+      <h2>Welcome!</h2>
+      <p>What's your name?</p>
+      <input 
+        type="text" 
+        id="welcome-name-input" 
+        placeholder="Enter your name" 
+        maxlength="50"
+      />
+      <button id="welcome-submit-btn" class="btn-primary">Next</button>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="container">
+    <!-- Header Clock & Date -->
+    <div class="header-clock">
+      <div id="current-time" class="current-time">00:00:00</div>
+      <div id="current-gmt" class="current-gmt">GMT+00:00</div>
+      <div id="current-date" class="current-date">Loading...</div>
+    </div>
+
+    <!-- Dashboard Grid -->
+    <div class="dashboard">
+      <!-- Greeting Component -->
+      <section id="greeting-section" class="component-card">
+        <button id="edit-name-btn-header" class="edit-name-btn-header" title="Edit Name">✏️</button>
+        <h2 id="greeting-heading">Welcome</h2>
+        <div id="greeting-content"></div>
+      </section>
+
+      <!-- Focus Timer Component -->
+      <section id="timer-section" class="component-card">
+        <h2>Focus Timer</h2>
+        <div id="timer-content" class="timer-container"></div>
+      </section>
+
+      <!-- To-Do List Component -->
+      <section id="todo-section" class="component-card">
+        <h2>To-Do List</h2>
+        <button id="export-tasks-btn" class="export-tasks-btn" title="Export to CSV">📊</button>
+        <div id="todo-content"></div>
+      </section>
+
+      <!-- Quick Links Component -->
+      <section id="quick-section" class="component-card">
+        <h2>Quick Links</h2>
+        <div id="quick-content"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Floating Customize Button -->
+  <button id="customize-btn" class="customize-btn" title="Customize">⚙️</button>
+
+  <!-- Customization Modal -->
+  <div id="customization-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Customize Dashboard</h2>
+        <button id="modal-close-btn" class="modal-close">×</button>
+      </div>
+
+      <!-- Theme Toggle -->
+      <div class="customization-section">
+        <h3>Theme</h3>
+        <div class="theme-toggle">
+          <label class="toggle-switch">
+            <input type="checkbox" id="theme-toggle">
+            <span class="toggle-slider"></span>
+          </label>
+          <span class="theme-toggle-label">Dark Mode</span>
+        </div>
+      </div>
+
+      <!-- Color Customization -->
+      <div class="customization-section">
+        <h3>Colors</h3>
+        <div class="color-picker-group">
+          <div class="color-picker-item">
+            <label for="bg-color">Background Color</label>
+            <input type="color" id="bg-color" value="#f9fafb">
+          </div>
+          <div class="color-picker-item">
+            <label for="text-color">Text Color</label>
+            <input type="color" id="text-color" value="#111827">
+          </div>
+        </div>
+      </div>
+
+      <!-- Font Customization -->
+      <div class="customization-section">
+        <h3>Typography</h3>
+        <div class="font-selector-group">
+          <div class="font-selector-item">
+            <label for="font-family">Font Family</label>
+            <select id="font-family">
+              <option value="system-ui, -apple-system, sans-serif">System Default</option>
+              <option value="'Georgia', serif">Georgia</option>
+              <option value="'Courier New', monospace">Courier New</option>
+              <option value="'Arial', sans-serif">Arial</option>
+              <option value="'Verdana', sans-serif">Verdana</option>
+            </select>
+          </div>
+          <div class="font-selector-item">
+            <label for="font-size">Font Size</label>
+            <select id="font-size">
+              <option value="14px">Small</option>
+              <option value="16px" selected>Medium</option>
+              <option value="18px">Large</option>
+              <option value="20px">Extra Large</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Component Visibility -->
+      <div class="customization-section">
+        <h3>Show/Hide Components</h3>
+        <div class="visibility-toggles">
+          <div class="toggle-item">
+            <input type="checkbox" id="toggle-greeting" checked>
+            <label for="toggle-greeting">Greeting</label>
+          </div>
+          <div class="toggle-item">
+            <input type="checkbox" id="toggle-timer" checked>
+            <label for="toggle-timer">Focus Timer</label>
+          </div>
+          <div class="toggle-item">
+            <input type="checkbox" id="toggle-todo" checked>
+            <label for="toggle-todo">To-Do List</label>
+          </div>
+          <div class="toggle-item">
+            <input type="checkbox" id="toggle-quick" checked>
+            <label for="toggle-quick">Quick Links</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="modal-cancel-btn" class="btn-secondary">Close</button>
+        <button id="modal-save-btn" class="btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timer Setup Modal -->
+  <div id="timer-setup-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Set Timer</h2>
+        <button id="timer-modal-close-btn" class="modal-close">×</button>
+      </div>
+
+      <div class="form-row">
+        <label for="timer-minutes-input">Duration (in minutes)</label>
+        <input 
+          type="number" 
+          id="timer-minutes-input" 
+          min="1" 
+          max="120" 
+          placeholder="Enter minutes (1-120)"
+        />
+      </div>
+
+      <div class="modal-footer">
+        <button id="timer-cancel-btn" class="btn-secondary">Cancel</button>
+        <button id="timer-save-btn" class="btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Link Modal -->
+  <div id="add-link-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Add Quick Link</h2>
+        <button id="link-modal-close-btn" class="modal-close">×</button>
+      </div>
+
+      <div class="form-row">
+        <label for="link-title-input">Link Title</label>
+        <input 
+          type="text" 
+          id="link-title-input" 
+          placeholder="Enter link title"
+          maxlength="50"
+        />
+      </div>
+
+      <div class="form-row">
+        <label for="link-url-input">URL</label>
+        <input 
+          type="text" 
+          id="link-url-input" 
+          placeholder="https://example.com"
+        />
+      </div>
+
+      <div id="link-error-message" class="error-message" style="display: none;"></div>
+
+      <div class="modal-footer">
+        <button id="link-cancel-btn" class="btn-secondary">Cancel</button>
+        <button id="link-save-btn" class="btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Task Modal -->
+  <div id="add-task-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Add Task</h2>
+        <button id="task-modal-close-btn" class="modal-close">×</button>
+      </div>
+
+      <div class="form-row">
+        <label for="modal-task-name-input">Task Name</label>
+        <input 
+          type="text" 
+          id="modal-task-name-input" 
+          placeholder="Enter task name"
+          maxlength="500"
+        />
+      </div>
+
+      <div class="form-row">
+        <label for="modal-task-urgency-select">Urgency</label>
+        <select id="modal-task-urgency-select">
+          <option value="low">Low</option>
+          <option value="mid" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="modal-task-deadline-input">Deadline</label>
+        <input 
+          type="date" 
+          id="modal-task-deadline-input"
+        />
+      </div>
+
+      <div id="task-error-message" class="error-message" style="display: none;"></div>
+
+      <div class="modal-footer">
+        <button id="task-cancel-btn" class="btn-secondary">Cancel</button>
+        <button id="task-save-btn" class="btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Task Modal -->
+  <div id="edit-task-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Edit Task</h2>
+        <button id="edit-task-modal-close-btn" class="modal-close">×</button>
+      </div>
+
+      <div class="form-row">
+        <label for="edit-task-name-input">Task Name</label>
+        <input 
+          type="text" 
+          id="edit-task-name-input" 
+          placeholder="Enter task name"
+          maxlength="500"
+        />
+      </div>
+
+      <div class="form-row">
+        <label for="edit-task-urgency-select">Urgency</label>
+        <select id="edit-task-urgency-select">
+          <option value="low">Low</option>
+          <option value="mid">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="edit-task-deadline-input">Deadline</label>
+        <input 
+          type="date" 
+          id="edit-task-deadline-input"
+        />
+      </div>
+
+      <div id="edit-task-error-message" class="error-message" style="display: none;"></div>
+
+      <div class="modal-footer">
+        <button id="edit-task-cancel-btn" class="btn-secondary">Cancel</button>
+        <button id="edit-task-save-btn" class="btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+</body>
+</html>
