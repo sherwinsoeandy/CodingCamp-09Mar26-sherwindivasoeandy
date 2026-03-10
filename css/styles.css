@@ -163,11 +163,20 @@ body.dark-mode .component-card:hover {
   box-shadow: var(--shadow-md);
   border: 1px solid var(--color-gray-200);
   position: relative;
+  transition: box-shadow var(--transition-base);
+}
+
+.greeting-header:hover {
+  box-shadow: var(--shadow-lg);
 }
 
 body.dark-mode .greeting-header {
   background-color: #2d2d2d;
   border-color: #4d4d4d;
+}
+
+body.dark-mode .greeting-header:hover {
+  border-color: #5d5d5d;
 }
 
 .greeting-title {
