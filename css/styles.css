@@ -105,7 +105,7 @@ body {
 
 @media (min-width: 1024px) {
   .dashboard {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -153,6 +153,33 @@ body.dark-mode .component-card:hover {
 /* ============================================================================
    GREETING COMPONENT
    ============================================================================ */
+
+.greeting-header {
+  text-align: center;
+  margin-bottom: var(--spacing-6);
+  padding: var(--spacing-6);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-gray-200);
+  position: relative;
+}
+
+body.dark-mode .greeting-header {
+  background-color: #2d2d2d;
+  border-color: #4d4d4d;
+}
+
+.greeting-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-2);
+  color: var(--color-gray-900);
+}
+
+body.dark-mode .greeting-title {
+  color: #f0f0f0;
+}
 
 .greeting-display {
   text-align: center;

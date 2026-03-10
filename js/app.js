@@ -1564,12 +1564,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // Show welcome popup if no user name
-    const userName = stateManager.get('userName');
-    if (!userName) {
-        showWelcomePopup(stateManager);
-    }
-
     // Initialize Components
     const greeting = new GreetingComponent(stateManager, 'greeting-content');
     const timer = new FocusTimerComponent(stateManager, 'timer-content');
@@ -1616,37 +1610,6 @@ document.addEventListener('DOMContentLoaded', function() {
     // Setup Export Tasks Button
     setupExportTasks(stateManager);
 });
-
-
-// Welcome Popup
-function showWelcomePopup(stateManager) {
-    const popup = document.getElementById('welcome-popup');
-    const input = document.getElementById('welcome-name-input');
-    const submitBtn = document.getElementById('welcome-submit-btn');
-    const closeBtn = document.getElementById('welcome-close-btn');
-
-    popup.classList.remove('hidden');
-
-    const handleSubmit = () => {
-        const name = input.value.trim();
-        stateManager.set('userName', name || 'Guest');
-        popup.classList.add('hidden');
-    };
-
-    const handleClose = () => {
-        stateManager.set('userName', 'Guest');
-        popup.classList.add('hidden');
-    };
-
-    submitBtn.addEventListener('click', handleSubmit);
-    closeBtn.addEventListener('click', handleClose);
-    
-    input.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
-            handleSubmit();
-        }
-    });
-}
 
 
 // Clock and Date Update

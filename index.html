@@ -17,40 +17,24 @@
     <p>Local Storage is not available. Your data will not be saved.</p>
   </div>
 
-  <!-- Welcome Popup -->
-  <div id="welcome-popup" class="welcome-popup hidden">
-    <div class="welcome-content">
-      <button id="welcome-close-btn" class="modal-close" style="position: absolute; top: 1rem; right: 1rem;">×</button>
-      <h2>Welcome!</h2>
-      <p>What's your name?</p>
-      <input 
-        type="text" 
-        id="welcome-name-input" 
-        placeholder="Enter your name" 
-        maxlength="50"
-      />
-      <button id="welcome-submit-btn" class="btn-primary">Next</button>
-    </div>
-  </div>
-
   <!-- Main Container -->
   <div class="container">
-    <!-- Header Clock & Date -->
+    <!-- Header 1: Clock & Date -->
     <div class="header-clock">
       <div id="current-time" class="current-time">00:00:00</div>
       <div id="current-gmt" class="current-gmt">GMT+00:00</div>
       <div id="current-date" class="current-date">Loading...</div>
     </div>
 
+    <!-- Header 2: Greeting -->
+    <section id="greeting-section" class="greeting-header">
+      <button id="edit-name-btn-header" class="edit-name-btn-header" title="Edit Name">✏️</button>
+      <h1 id="greeting-heading" class="greeting-title">Welcome</h1>
+      <div id="greeting-content"></div>
+    </section>
+
     <!-- Dashboard Grid -->
     <div class="dashboard">
-      <!-- Greeting Component -->
-      <section id="greeting-section" class="component-card">
-        <button id="edit-name-btn-header" class="edit-name-btn-header" title="Edit Name">✏️</button>
-        <h2 id="greeting-heading">Welcome</h2>
-        <div id="greeting-content"></div>
-      </section>
-
       <!-- Focus Timer Component -->
       <section id="timer-section" class="component-card">
         <h2>Focus Timer</h2>
