@@ -1820,6 +1820,13 @@ function setupCustomization(stateManager) {
     const textColorInput = document.getElementById('text-color');
     const fontFamilySelect = document.getElementById('font-family');
     const fontSizeSelect = document.getElementById('font-size');
+    
+    // Card background color inputs
+    const greetingCardBgInput = document.getElementById('greeting-card-bg');
+    const timerCardBgInput = document.getElementById('timer-card-bg');
+    const todoCardBgInput = document.getElementById('todo-card-bg');
+    const quickCardBgInput = document.getElementById('quick-card-bg');
+    const clockCardBgInput = document.getElementById('clock-card-bg');
 
     const customization = stateManager.get('customization');
     if (customization) {
@@ -1838,6 +1845,36 @@ function setupCustomization(stateManager) {
         if (customization.fontSize) {
             fontSizeSelect.value = customization.fontSize;
             document.body.style.fontSize = customization.fontSize;
+        }
+        
+        // Load card background colors
+        if (customization.cardBackgrounds) {
+            const cardBgs = customization.cardBackgrounds;
+            if (cardBgs.greeting) {
+                greetingCardBgInput.value = cardBgs.greeting;
+                const greetingSection = document.getElementById('greeting-section');
+                if (greetingSection) greetingSection.style.backgroundColor = cardBgs.greeting;
+            }
+            if (cardBgs.timer) {
+                timerCardBgInput.value = cardBgs.timer;
+                const timerSection = document.getElementById('timer-section');
+                if (timerSection) timerSection.style.backgroundColor = cardBgs.timer;
+            }
+            if (cardBgs.todo) {
+                todoCardBgInput.value = cardBgs.todo;
+                const todoSection = document.getElementById('todo-section');
+                if (todoSection) todoSection.style.backgroundColor = cardBgs.todo;
+            }
+            if (cardBgs.quick) {
+                quickCardBgInput.value = cardBgs.quick;
+                const quickSection = document.getElementById('quick-section');
+                if (quickSection) quickSection.style.backgroundColor = cardBgs.quick;
+            }
+            if (cardBgs.clock) {
+                clockCardBgInput.value = cardBgs.clock;
+                const clockHeader = document.querySelector('.header-clock');
+                if (clockHeader) clockHeader.style.backgroundColor = cardBgs.clock;
+            }
         }
     }
 
@@ -1874,6 +1911,72 @@ function setupCustomization(stateManager) {
         stateManager.set('customization', {
             ...custom,
             fontSize: this.value
+        });
+    });
+    
+    // Card background color event listeners
+    greetingCardBgInput.addEventListener('change', function() {
+        const greetingSection = document.getElementById('greeting-section');
+        if (greetingSection) greetingSection.style.backgroundColor = this.value;
+        const custom = stateManager.get('customization');
+        stateManager.set('customization', {
+            ...custom,
+            cardBackgrounds: {
+                ...(custom.cardBackgrounds || {}),
+                greeting: this.value
+            }
+        });
+    });
+    
+    timerCardBgInput.addEventListener('change', function() {
+        const timerSection = document.getElementById('timer-section');
+        if (timerSection) timerSection.style.backgroundColor = this.value;
+        const custom = stateManager.get('customization');
+        stateManager.set('customization', {
+            ...custom,
+            cardBackgrounds: {
+                ...(custom.cardBackgrounds || {}),
+                timer: this.value
+            }
+        });
+    });
+    
+    todoCardBgInput.addEventListener('change', function() {
+        const todoSection = document.getElementById('todo-section');
+        if (todoSection) todoSection.style.backgroundColor = this.value;
+        const custom = stateManager.get('customization');
+        stateManager.set('customization', {
+            ...custom,
+            cardBackgrounds: {
+                ...(custom.cardBackgrounds || {}),
+                todo: this.value
+            }
+        });
+    });
+    
+    quickCardBgInput.addEventListener('change', function() {
+        const quickSection = document.getElementById('quick-section');
+        if (quickSection) quickSection.style.backgroundColor = this.value;
+        const custom = stateManager.get('customization');
+        stateManager.set('customization', {
+            ...custom,
+            cardBackgrounds: {
+                ...(custom.cardBackgrounds || {}),
+                quick: this.value
+            }
+        });
+    });
+    
+    clockCardBgInput.addEventListener('change', function() {
+        const clockHeader = document.querySelector('.header-clock');
+        if (clockHeader) clockHeader.style.backgroundColor = this.value;
+        const custom = stateManager.get('customization');
+        stateManager.set('customization', {
+            ...custom,
+            cardBackgrounds: {
+                ...(custom.cardBackgrounds || {}),
+                clock: this.value
+            }
         });
     });
 }
